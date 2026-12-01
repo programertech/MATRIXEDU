@@ -995,8 +995,7 @@ html{overflow-anchor:none; scrollbar-gutter:stable;}
       <a href="#mural">Mural</a>
       <a href="#meuAcesso" id="navMeu" hidden>Meu acesso</a>
       <a href="#grade">Horários</a>
-      <a href="#carrinhos">Notebooks</a>
-      <a href="#cartGrid">Equipamentos</a>
+      <a href="#carrinhos">Equipamentos</a>
       <a href="#alunos" id="navAlunos" hidden>Alunos</a>
       <a href="#ferramentas" id="navFerr" hidden>Ferramentas</a>
       <a href="#acessibilidade">Acessibilidade</a>
@@ -1141,9 +1140,9 @@ html{overflow-anchor:none; scrollbar-gutter:stable;}
   <section id="carrinhos">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">💻 Distribuição de notebooks</p>
+        <p class="eyebrow">💻 Distribuição de equipamentos</p>
         <h2>Carrinhos de notebooks e tablets</h2>
-        <p>Três carrinhos circulam pela escola. Registre cada retirada e devolução para saber sempre quantos equipamentos estão disponíveis. Durante o intervalo, o sistema bloqueia novas retiradas automaticamente.</p>
+        <p>Três carrinhos circulam pela escola. Registre cada retirada e devolução para saber sempre quantos equipamentos estão disponíveis. A gestão escolar e os professores podem retirar e devolver a qualquer momento, inclusive nos intervalos.</p>
       </div>
 
       <div class="cart-grid" id="cartGrid"></div>
@@ -2244,7 +2243,7 @@ html{overflow-anchor:none; scrollbar-gutter:stable;}
       var p = todos[i];
       if(min >= p.ini && min < p.fim){
         if(p.intervalo){
-          return {tipo:'intervalo', texto:'Intervalo em ' + diasSemana[diaIdx] + ' — retiradas liberam às ' + minutesToStr(p.fim) + '.', fimMin:p.fim};
+          return {tipo:'intervalo', texto:'Intervalo em ' + diasSemana[diaIdx] + ' — até ' + minutesToStr(p.fim) + '.', fimMin:p.fim};
         }
         return {tipo:'aula', texto:'Aula em andamento (' + p.t + ') — ' + diasSemana[diaIdx] + '.', fimMin:p.fim};
       }
@@ -2348,7 +2347,7 @@ html{overflow-anchor:none; scrollbar-gutter:stable;}
     var st = getScheduleStatus(now);
 
     bellDot.className = 'bell-dot ' + st.tipo;
-    bellStatusText.textContent = st.tipo === 'aula' ? 'Aula em andamento' : (st.tipo === 'intervalo' ? 'Intervalo — bloqueio ativo' : 'Fora do horário de aula');
+    bellStatusText.textContent = st.tipo === 'aula' ? 'Aula em andamento' : (st.tipo === 'intervalo' ? 'Intervalo' : 'Fora do horário de aula');
     bellSubText.textContent = st.texto;
 
     var key = st.tipo + '_' + (st.fimMin || 0);
@@ -2358,7 +2357,7 @@ html{overflow-anchor:none; scrollbar-gutter:stable;}
     if(lastStatusKey !== null && key !== lastStatusKey){ ringSinoAula(); }
     lastStatusKey = key;
 
-    isLockedNow = st.tipo === 'intervalo';
+    isLockedNow = false; /* equipamentos nunca são bloqueados: gestão e professores retiram a qualquer momento */
     lockEndMin = st.fimMin || 0;
     var campos = checkoutForm.querySelectorAll('select, input, button[type=submit], .qty-btn');
     campos.forEach(function(f){ f.disabled = isLockedNow; });
